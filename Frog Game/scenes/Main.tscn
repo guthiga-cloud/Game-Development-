@@ -1,0 +1,515 @@
+[gd_scene format=3 uid="uid://dh7wdwecwjidv"]
+
+[ext_resource type="Script" uid="uid://dfi21yw2uffld" path="res://scripts/main.gd" id="1_main_script"]
+[ext_resource type="Texture2D" uid="uid://cw6vhin3ct7n3" path="res://assets/images/background.png" id="2_bg_tex"]
+[ext_resource type="Texture2D" uid="uid://bngdykh26p6bx" path="res://assets/images/heart_full.png" id="3_heart_tex"]
+[ext_resource type="Texture2D" uid="uid://4atd2n1hathb" path="res://assets/images/frog.png" id="4_frog_tex"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_topbar"]
+content_margin_left = 18.0
+content_margin_top = 10.0
+content_margin_right = 18.0
+content_margin_bottom = 10.0
+bg_color = Color(0.09, 0.28, 0.13, 0.88)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 4
+border_color = Color(0.48, 0.84, 0.38, 0.95)
+corner_radius_top_left = 22
+corner_radius_top_right = 22
+corner_radius_bottom_right = 22
+corner_radius_bottom_left = 22
+shadow_color = Color(0, 0, 0, 0.28)
+shadow_size = 6
+shadow_offset = Vector2(0, 3)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_score_pill"]
+content_margin_left = 18.0
+content_margin_top = 6.0
+content_margin_right = 18.0
+content_margin_bottom = 6.0
+bg_color = Color(0.14, 0.52, 0.24, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 3
+border_color = Color(0.62, 0.94, 0.48, 1)
+corner_radius_top_left = 16
+corner_radius_top_right = 16
+corner_radius_bottom_right = 16
+corner_radius_bottom_left = 16
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_timer_pill"]
+content_margin_left = 20.0
+content_margin_top = 6.0
+content_margin_right = 20.0
+content_margin_bottom = 6.0
+bg_color = Color(0.84, 0.44, 0.1, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 3
+border_color = Color(1, 0.86, 0.44, 1)
+corner_radius_top_left = 16
+corner_radius_top_right = 16
+corner_radius_bottom_right = 16
+corner_radius_bottom_left = 16
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_lives_pill"]
+content_margin_left = 16.0
+content_margin_top = 6.0
+content_margin_right = 16.0
+content_margin_bottom = 6.0
+bg_color = Color(0.15, 0.38, 0.2, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 3
+border_color = Color(0.62, 0.94, 0.48, 1)
+corner_radius_top_left = 16
+corner_radius_top_right = 16
+corner_radius_bottom_right = 16
+corner_radius_bottom_left = 16
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_card"]
+content_margin_left = 36.0
+content_margin_top = 28.0
+content_margin_right = 36.0
+content_margin_bottom = 30.0
+bg_color = Color(0.97, 0.99, 0.93, 0.98)
+border_width_left = 5
+border_width_top = 5
+border_width_right = 5
+border_width_bottom = 8
+border_color = Color(0.18, 0.56, 0.22, 1)
+corner_radius_top_left = 28
+corner_radius_top_right = 28
+corner_radius_bottom_right = 28
+corner_radius_bottom_left = 28
+shadow_color = Color(0, 0, 0, 0.35)
+shadow_size = 16
+shadow_offset = Vector2(0, 8)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_instructions"]
+content_margin_left = 20.0
+content_margin_top = 14.0
+content_margin_right = 20.0
+content_margin_bottom = 14.0
+bg_color = Color(0.89, 0.96, 0.84, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.56, 0.82, 0.48, 1)
+corner_radius_top_left = 16
+corner_radius_top_right = 16
+corner_radius_bottom_right = 16
+corner_radius_bottom_left = 16
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_btn_normal"]
+content_margin_left = 32.0
+content_margin_top = 14.0
+content_margin_right = 32.0
+content_margin_bottom = 16.0
+bg_color = Color(0.2, 0.72, 0.25, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 6
+border_color = Color(0.11, 0.46, 0.15, 1)
+corner_radius_top_left = 22
+corner_radius_top_right = 22
+corner_radius_bottom_right = 22
+corner_radius_bottom_left = 22
+shadow_color = Color(0, 0, 0, 0.22)
+shadow_size = 6
+shadow_offset = Vector2(0, 4)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_btn_pressed"]
+content_margin_left = 32.0
+content_margin_top = 16.0
+content_margin_right = 32.0
+content_margin_bottom = 14.0
+bg_color = Color(0.15, 0.58, 0.19, 1)
+border_width_left = 3
+border_width_top = 4
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.09, 0.38, 0.12, 1)
+corner_radius_top_left = 22
+corner_radius_top_right = 22
+corner_radius_bottom_right = 22
+corner_radius_bottom_left = 22
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_btn_hover"]
+content_margin_left = 32.0
+content_margin_top = 14.0
+content_margin_right = 32.0
+content_margin_bottom = 16.0
+bg_color = Color(0.26, 0.8, 0.31, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 6
+border_color = Color(0.14, 0.52, 0.18, 1)
+corner_radius_top_left = 22
+corner_radius_top_right = 22
+corner_radius_bottom_right = 22
+corner_radius_bottom_left = 22
+shadow_color = Color(0, 0, 0, 0.25)
+shadow_size = 8
+shadow_offset = Vector2(0, 4)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_final_score"]
+content_margin_left = 26.0
+content_margin_top = 12.0
+content_margin_right = 26.0
+content_margin_bottom = 12.0
+bg_color = Color(0.95, 0.64, 0.12, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 5
+border_color = Color(0.72, 0.42, 0.04, 1)
+corner_radius_top_left = 20
+corner_radius_top_right = 20
+corner_radius_bottom_right = 20
+corner_radius_bottom_left = 20
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_btn_restart_normal"]
+content_margin_left = 32.0
+content_margin_top = 14.0
+content_margin_right = 32.0
+content_margin_bottom = 16.0
+bg_color = Color(0.92, 0.46, 0.14, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 6
+border_color = Color(0.68, 0.28, 0.05, 1)
+corner_radius_top_left = 22
+corner_radius_top_right = 22
+corner_radius_bottom_right = 22
+corner_radius_bottom_left = 22
+shadow_color = Color(0, 0, 0, 0.22)
+shadow_size = 6
+shadow_offset = Vector2(0, 4)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_btn_restart_hover"]
+content_margin_left = 32.0
+content_margin_top = 14.0
+content_margin_right = 32.0
+content_margin_bottom = 16.0
+bg_color = Color(0.98, 0.54, 0.2, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 6
+border_color = Color(0.74, 0.34, 0.08, 1)
+corner_radius_top_left = 22
+corner_radius_top_right = 22
+corner_radius_bottom_right = 22
+corner_radius_bottom_left = 22
+
+[node name="Main" type="Node2D" unique_id=318135966]
+script = ExtResource("1_main_script")
+
+[node name="BackgroundLayer" type="CanvasLayer" parent="." unique_id=126893560]
+layer = -10
+
+[node name="BackgroundTexture" type="TextureRect" parent="BackgroundLayer" unique_id=1535271952]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("2_bg_tex")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="PlayArea" type="Node2D" parent="." unique_id=1544006159]
+
+[node name="FrogContainer" type="Node2D" parent="PlayArea" unique_id=1518819938]
+
+[node name="FeedbackContainer" type="Node2D" parent="PlayArea" unique_id=1674009850]
+
+[node name="HUDLayer" type="CanvasLayer" parent="." unique_id=112743692]
+layer = 10
+
+[node name="TopBarMargin" type="MarginContainer" parent="HUDLayer" unique_id=1458092942]
+anchors_preset = 10
+anchor_right = 1.0
+offset_bottom = 92.0
+grow_horizontal = 2
+mouse_filter = 2
+theme_override_constants/margin_left = 18
+theme_override_constants/margin_top = 14
+theme_override_constants/margin_right = 18
+theme_override_constants/margin_bottom = 8
+
+[node name="TopBarPanel" type="PanelContainer" parent="HUDLayer/TopBarMargin" unique_id=1090655595]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_topbar")
+
+[node name="TopBarHBox" type="HBoxContainer" parent="HUDLayer/TopBarMargin/TopBarPanel" unique_id=1952567118]
+layout_mode = 2
+theme_override_constants/separation = 16
+alignment = 1
+
+[node name="ScorePanel" type="PanelContainer" parent="HUDLayer/TopBarMargin/TopBarPanel/TopBarHBox" unique_id=1991212332]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_score_pill")
+
+[node name="ScoreLabel" type="Label" parent="HUDLayer/TopBarMargin/TopBarPanel/TopBarHBox/ScorePanel" unique_id=1169588439]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.96, 0.56, 1)
+theme_override_colors/font_outline_color = Color(0.06, 0.2, 0.08, 1)
+theme_override_constants/outline_size = 5
+theme_override_font_sizes/font_size = 24
+text = "SCORE: 0"
+
+[node name="Spacer1" type="Control" parent="HUDLayer/TopBarMargin/TopBarPanel/TopBarHBox" unique_id=1683743733]
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+
+[node name="TimerPanel" type="PanelContainer" parent="HUDLayer/TopBarMargin/TopBarPanel/TopBarHBox" unique_id=398272707]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_timer_pill")
+
+[node name="TimerLabel" type="Label" parent="HUDLayer/TopBarMargin/TopBarPanel/TopBarHBox/TimerPanel" unique_id=2019363014]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0.32, 0.14, 0.02, 1)
+theme_override_constants/outline_size = 5
+theme_override_font_sizes/font_size = 24
+text = "TIME: 30s"
+
+[node name="Spacer2" type="Control" parent="HUDLayer/TopBarMargin/TopBarPanel/TopBarHBox" unique_id=1249889535]
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+
+[node name="LivesPanel" type="PanelContainer" parent="HUDLayer/TopBarMargin/TopBarPanel/TopBarHBox" unique_id=820798377]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_lives_pill")
+
+[node name="LivesHBox" type="HBoxContainer" parent="HUDLayer/TopBarMargin/TopBarPanel/TopBarHBox/LivesPanel" unique_id=203299805]
+layout_mode = 2
+theme_override_constants/separation = 8
+alignment = 1
+
+[node name="LivesTitle" type="Label" parent="HUDLayer/TopBarMargin/TopBarPanel/TopBarHBox/LivesPanel/LivesHBox" unique_id=1940936995]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0.06, 0.2, 0.08, 1)
+theme_override_constants/outline_size = 5
+theme_override_font_sizes/font_size = 22
+text = "LIVES:"
+
+[node name="Heart1" type="TextureRect" parent="HUDLayer/TopBarMargin/TopBarPanel/TopBarHBox/LivesPanel/LivesHBox" unique_id=1947010528]
+custom_minimum_size = Vector2(30, 30)
+layout_mode = 2
+texture = ExtResource("3_heart_tex")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Heart2" type="TextureRect" parent="HUDLayer/TopBarMargin/TopBarPanel/TopBarHBox/LivesPanel/LivesHBox" unique_id=267708433]
+custom_minimum_size = Vector2(30, 30)
+layout_mode = 2
+texture = ExtResource("3_heart_tex")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Heart3" type="TextureRect" parent="HUDLayer/TopBarMargin/TopBarPanel/TopBarHBox/LivesPanel/LivesHBox" unique_id=621503952]
+custom_minimum_size = Vector2(30, 30)
+layout_mode = 2
+texture = ExtResource("3_heart_tex")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="StartOverlay" type="ColorRect" parent="HUDLayer" unique_id=250855295]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.04, 0.14, 0.06, 0.62)
+
+[node name="CenterContainer" type="CenterContainer" parent="HUDLayer/StartOverlay" unique_id=1148752721]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="StartCard" type="PanelContainer" parent="HUDLayer/StartOverlay/CenterContainer" unique_id=1168314427]
+custom_minimum_size = Vector2(560, 0)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_card")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="HUDLayer/StartOverlay/CenterContainer/StartCard" unique_id=1018865603]
+layout_mode = 2
+theme_override_constants/separation = 14
+alignment = 1
+
+[node name="TitleLabel" type="Label" parent="HUDLayer/StartOverlay/CenterContainer/StartCard/VBoxContainer" unique_id=905776824]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.14, 0.56, 0.18, 1)
+theme_override_colors/font_outline_color = Color(0.96, 0.99, 0.84, 1)
+theme_override_constants/outline_size = 6
+theme_override_font_sizes/font_size = 48
+text = "KILL THE FROG"
+horizontal_alignment = 1
+
+[node name="SubtitleLabel" type="Label" parent="HUDLayer/StartOverlay/CenterContainer/StartCard/VBoxContainer" unique_id=1294254866]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.28, 0.44, 0.26, 1)
+theme_override_font_sizes/font_size = 18
+text = "Fast-Paced 2D Arcade Challenge"
+horizontal_alignment = 1
+
+[node name="FrogPreview" type="TextureRect" parent="HUDLayer/StartOverlay/CenterContainer/StartCard/VBoxContainer" unique_id=859220282]
+custom_minimum_size = Vector2(118, 118)
+layout_mode = 2
+size_flags_horizontal = 4
+texture = ExtResource("4_frog_tex")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="InstructionsPanel" type="PanelContainer" parent="HUDLayer/StartOverlay/CenterContainer/StartCard/VBoxContainer" unique_id=1296069220]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_instructions")
+
+[node name="InstructionsLabel" type="Label" parent="HUDLayer/StartOverlay/CenterContainer/StartCard/VBoxContainer/InstructionsPanel" unique_id=2021755499]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.14, 0.28, 0.14, 1)
+theme_override_font_sizes/font_size = 17
+text = "HOW TO PLAY:
+• Click or tap frogs before they disappear (+10 points)
+• Don't let any frog escape (-1 life)
+• Avoid clicking empty grass (-1 life)
+• You have 3 lives and 30 seconds — aim for a high score!"
+autowrap_mode = 3
+
+[node name="StartButton" type="Button" parent="HUDLayer/StartOverlay/CenterContainer/StartCard/VBoxContainer" unique_id=848754562]
+custom_minimum_size = Vector2(260, 62)
+layout_mode = 2
+size_flags_horizontal = 4
+mouse_default_cursor_shape = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_pressed_color = Color(0.92, 0.96, 0.88, 1)
+theme_override_colors/font_hover_color = Color(1, 1, 0.88, 1)
+theme_override_colors/font_outline_color = Color(0.08, 0.3, 0.1, 1)
+theme_override_constants/outline_size = 5
+theme_override_font_sizes/font_size = 26
+theme_override_styles/normal = SubResource("StyleBoxFlat_btn_normal")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_btn_pressed")
+theme_override_styles/hover = SubResource("StyleBoxFlat_btn_hover")
+theme_override_styles/focus = SubResource("StyleBoxFlat_btn_hover")
+text = "START GAME"
+
+[node name="GameOverOverlay" type="ColorRect" parent="HUDLayer" unique_id=1770162462]
+visible = false
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.04, 0.12, 0.06, 0.68)
+
+[node name="CenterContainer" type="CenterContainer" parent="HUDLayer/GameOverOverlay" unique_id=324943936]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="GameOverCard" type="PanelContainer" parent="HUDLayer/GameOverOverlay/CenterContainer" unique_id=962754440]
+custom_minimum_size = Vector2(520, 0)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_card")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="HUDLayer/GameOverOverlay/CenterContainer/GameOverCard" unique_id=1560132094]
+layout_mode = 2
+theme_override_constants/separation = 16
+alignment = 1
+
+[node name="GameOverTitle" type="Label" parent="HUDLayer/GameOverOverlay/CenterContainer/GameOverCard/VBoxContainer" unique_id=1002298648]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.84, 0.24, 0.18, 1)
+theme_override_font_sizes/font_size = 46
+text = "GAME OVER!"
+horizontal_alignment = 1
+
+[node name="ReasonLabel" type="Label" parent="HUDLayer/GameOverOverlay/CenterContainer/GameOverCard/VBoxContainer" unique_id=457974411]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.24, 0.36, 0.24, 1)
+theme_override_font_sizes/font_size = 19
+text = "All lives lost!"
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="FinalScorePanel" type="PanelContainer" parent="HUDLayer/GameOverOverlay/CenterContainer/GameOverCard/VBoxContainer" unique_id=1065999084]
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_styles/panel = SubResource("StyleBoxFlat_final_score")
+
+[node name="FinalScoreLabel" type="Label" parent="HUDLayer/GameOverOverlay/CenterContainer/GameOverCard/VBoxContainer/FinalScorePanel" unique_id=2052301064]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0.45, 0.22, 0.02, 1)
+theme_override_constants/outline_size = 5
+theme_override_font_sizes/font_size = 30
+text = "FINAL SCORE: 0"
+horizontal_alignment = 1
+
+[node name="StatsLabel" type="Label" parent="HUDLayer/GameOverOverlay/CenterContainer/GameOverCard/VBoxContainer" unique_id=377966404]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.22, 0.36, 0.22, 1)
+theme_override_font_sizes/font_size = 18
+text = "Frogs Hit: 0   |   Best Score: 0"
+horizontal_alignment = 1
+
+[node name="RestartButton" type="Button" parent="HUDLayer/GameOverOverlay/CenterContainer/GameOverCard/VBoxContainer" unique_id=1459715555]
+custom_minimum_size = Vector2(260, 62)
+layout_mode = 2
+size_flags_horizontal = 4
+mouse_default_cursor_shape = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_pressed_color = Color(0.96, 0.9, 0.84, 1)
+theme_override_colors/font_hover_color = Color(1, 0.98, 0.88, 1)
+theme_override_colors/font_outline_color = Color(0.45, 0.16, 0.02, 1)
+theme_override_constants/outline_size = 5
+theme_override_font_sizes/font_size = 26
+theme_override_styles/normal = SubResource("StyleBoxFlat_btn_restart_normal")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_btn_pressed")
+theme_override_styles/hover = SubResource("StyleBoxFlat_btn_restart_hover")
+theme_override_styles/focus = SubResource("StyleBoxFlat_btn_restart_hover")
+text = "PLAY AGAIN"
+
+[node name="SpawnTimer" type="Timer" parent="." unique_id=42860825]
+wait_time = 0.95
+
+[node name="GameTimer" type="Timer" parent="." unique_id=1854748708]
+
+[node name="Audio" type="Node" parent="." unique_id=515166786]
+
+[node name="BgmPlayer" type="AudioStreamPlayer" parent="Audio" unique_id=2017638321]
+volume_db = -10.0
+
+[node name="HitPlayer" type="AudioStreamPlayer" parent="Audio" unique_id=411993350]
+volume_db = -2.0
+
+[node name="ClickPlayer" type="AudioStreamPlayer" parent="Audio" unique_id=1208530757]
+volume_db = -3.0
+
+[node name="GameOverPlayer" type="AudioStreamPlayer" parent="Audio" unique_id=1228011480]
+volume_db = -2.0
+
+[node name="MissPlayer" type="AudioStreamPlayer" parent="Audio" unique_id=1319499130]
+volume_db = -4.0

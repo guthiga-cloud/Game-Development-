@@ -1,0 +1,31 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://scripts/frog.gd" id="1_frog_script"]
+[ext_resource type="Texture2D" path="res://assets/images/frog.png" id="2_frog_tex"]
+[ext_resource type="Texture2D" path="res://assets/images/hit_star.png" id="3_star_tex"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_frog"]
+radius = 52.0
+
+[node name="Frog" type="Area2D"]
+monitoring = false
+monitorable = true
+script = ExtResource("1_frog_script")
+
+[node name="VisualRoot" type="Node2D" parent="."]
+
+[node name="Sprite2D" type="Sprite2D" parent="VisualRoot"]
+scale = Vector2(0.45, 0.45)
+texture = ExtResource("2_frog_tex")
+
+[node name="HitStar" type="Sprite2D" parent="VisualRoot"]
+visible = false
+z_index = 2
+scale = Vector2(0.75, 0.75)
+texture = ExtResource("3_star_tex")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_frog")
+
+[node name="LifeTimer" type="Timer" parent="."]
+one_shot = true
