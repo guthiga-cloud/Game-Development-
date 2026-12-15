@@ -1,0 +1,6 @@
+[gd_resource type="SystemFont" format=3]
+
+[resource]
+font_names = PackedStringArray("Segoe UI", "Trebuchet MS", "Arial Rounded MT Bold", "Arial")
+font_weight = 800
+subpixel_positioning = 0
