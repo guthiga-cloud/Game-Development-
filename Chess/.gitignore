@@ -1,0 +1,4 @@
+# Godot 4 local cache & build outputs
+.godot/
+builds/
+*.tmp
